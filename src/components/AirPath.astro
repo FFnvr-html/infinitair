@@ -1,0 +1,299 @@
+---
+/**
+ * Signature section: how air reaches your line.
+ * Desktop with motion: pinned, a red pressure line traces the path stage by stage (airpath.ts).
+ * Mobile or reduced motion: a plain, unpinned stack with everything visible.
+ */
+const stages = [
+  {
+    title: 'Intake',
+    line: 'Intake filters and a compressor room we lay out so the machine breathes cool, clean air.',
+    bar: 0,
+  },
+  {
+    title: 'Compression',
+    line: 'A fixed-speed or VSD rotary screw compressor, sized to your actual load.',
+    bar: 8,
+  },
+  {
+    title: 'Drying',
+    line: 'A refrigerated dryer pulls the moisture out before it reaches your tools.',
+    bar: 7.8,
+  },
+  {
+    title: 'Storage',
+    line: 'A receiver tank absorbs demand spikes and holds your pressure steady.',
+    bar: 7.7,
+  },
+  {
+    title: 'Your line',
+    line: 'Header piping we install delivers clean, stable air to every point of use.',
+    bar: 7.5,
+  },
+];
+const Y = 240; // main pipe height
+const steel = '#8B9098';
+---
+
+<section class="ap band-carbon" data-airpath aria-labelledby="ap-title">
+  <div class="ap-pin" data-ap-pin>
+    <div class="wrap ap-inner">
+      <header class="ap-head">
+        <div>
+          <p class="eyebrow">How air reaches your line</p>
+          <h2 id="ap-title" data-mask>
+            <span class="mask-line"><span>From intake to your</span></span><span class="mask-line"><span>production line</span></span>
+          </h2>
+        </div>
+        <div class="ap-read" aria-hidden="true">
+          <span class="ap-read-label">Line pressure</span>
+          <span class="ap-read-val tnum"><span data-ap-read>7.5</span> <small>bar</small></span>
+        </div>
+      </header>
+
+      <div class="ap-diagram" aria-hidden="true">
+        <svg viewBox="0 0 1200 320" fill="none" stroke-linecap="round" stroke-linejoin="round">
+          <!-- base pipe, steel -->
+          <g stroke="rgb(139 144 152 / 0.28)" stroke-width="6">
+            <path d={`M10 ${Y} H930 Q950 ${Y} 950 ${Y - 20} V120 Q950 100 970 100 H1170`}></path>
+            <path d="M1000 100 V246 M1080 100 V246 M1160 100 V246"></path>
+          </g>
+
+          <!-- pressure line, red, traced in segments -->
+          <g stroke="#D7191F" stroke-width="4" class="ap-red">
+            <path data-seg="0" pathLength="1" d={`M10 ${Y} H165`}></path>
+            <path data-seg="1" pathLength="1" d={`M165 ${Y} H440`}></path>
+            <path data-seg="2" pathLength="1" d={`M440 ${Y} H635`}></path>
+            <path data-seg="3" pathLength="1" d={`M635 ${Y} H875`}></path>
+            <path data-seg="4" pathLength="1" d={`M875 ${Y} H930 Q950 ${Y} 950 ${Y - 20} V120 Q950 100 970 100 H1170`}></path>
+            <path data-seg="4" pathLength="1" d="M1000 100 V246"></path>
+            <path data-seg="4" pathLength="1" d="M1080 100 V246"></path>
+            <path data-seg="4" pathLength="1" d="M1160 100 V246"></path>
+          </g>
+
+          <!-- 1 Intake: louvered filter with incoming air -->
+          <g data-node="0" stroke={steel} stroke-width="2">
+            <path d="M14 196 q14 -8 28 0 t28 0 M8 214 q14 -8 28 0 t28 0 M14 270 q14 -8 28 0 t28 0" opacity="0.7"></path>
+            <rect x="75" y="180" width="90" height="120" rx="4" fill="#0E0F11"></rect>
+            <path d="M88 200 H152 M88 216 H152 M88 232 H152 M88 248 H152 M88 264 H152 M88 280 H152"></path>
+          </g>
+
+          <!-- 2 Compression: screw compressor package -->
+          <g data-node="1" stroke={steel} stroke-width="2">
+            <rect x="280" y="150" width="160" height="150" rx="6" fill="#0E0F11"></rect>
+            <circle cx="330" cy="225" r="30"></circle>
+            <circle cx="330" cy="225" r="10"></circle>
+            <path d="M390 180 V270 M402 180 V270 M414 180 V270 M426 180 V270"></path>
+            <rect x="296" y="164" width="40" height="14" rx="2"></rect>
+            <path d="M280 300 V310 M440 300 V310"></path>
+          </g>
+
+          <!-- 3 Drying: refrigerated dryer -->
+          <g data-node="2" stroke={steel} stroke-width="2">
+            <rect x="565" y="160" width="70" height="140" rx="5" fill="#0E0F11"></rect>
+            <path d="M600 190 V222 M586 198 L614 214 M614 198 L586 214"></path>
+            <path d="M600 250 c-8 10 -8 18 0 22 c8 -4 8 -12 0 -22 Z"></path>
+          </g>
+
+          <!-- 4 Storage: vertical receiver tank -->
+          <g data-node="3" stroke={steel} stroke-width="2">
+            <rect x="805" y="110" width="70" height="180" rx="35" fill="#0E0F11"></rect>
+            <circle cx="840" cy="96" r="12" fill="#0E0F11"></circle>
+            <path d="M840 96 L846 90"></path>
+            <path d="M840 108 V110 M815 290 V308 M865 290 V308"></path>
+          </g>
+
+          <!-- 5 Your line: machines at points of use -->
+          <g data-node="4" stroke={steel} stroke-width="2">
+            <rect x="976" y="246" width="48" height="54" rx="3" fill="#0E0F11"></rect>
+            <rect x="1056" y="246" width="48" height="54" rx="3" fill="#0E0F11"></rect>
+            <rect x="1136" y="246" width="48" height="54" rx="3" fill="#0E0F11"></rect>
+            <path d="M988 266 H1012 M1068 266 H1092 M1148 266 H1172 M988 280 H1004 M1068 280 H1084 M1148 280 H1164"></path>
+          </g>
+        </svg>
+      </div>
+
+      <div class="ap-steps-wrap">
+      <span class="ap-progress" aria-hidden="true"><span data-ap-progress></span></span>
+      <ol class="ap-steps" data-ap-steps>
+        {
+          stages.map((s, i) => (
+            <li data-step={i} data-bar={s.bar}>
+              <span class="ap-tick" aria-hidden="true" />
+              <span class="ap-num tnum">0{i + 1}</span>
+              <h3>{s.title}</h3>
+              <p>{s.line}</p>
+            </li>
+          ))
+        }
+      </ol>
+      </div>
+    </div>
+  </div>
+</section>
+
+<style>
+  .ap {
+    position: relative;
+  }
+  .ap-pin {
+    padding-block: var(--section-y);
+  }
+  .ap-head {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: flex-end;
+    gap: 1.5rem;
+  }
+  .ap-head h2 {
+    margin-top: 1rem;
+  }
+  .ap-read {
+    display: grid;
+    justify-items: end;
+    gap: 0.2rem;
+    padding: 0.9rem 1.2rem;
+    border: 1px solid var(--line-dark);
+    border-radius: var(--radius);
+    background: var(--graphite);
+    min-width: 180px;
+  }
+  .ap-read-label {
+    font-size: 0.72rem;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    color: var(--steel);
+  }
+  .ap-read-val {
+    font-size: 2.2rem;
+    font-weight: 720;
+    line-height: 1;
+    font-variation-settings: 'wdth' 112;
+  }
+  .ap-read-val small {
+    font-size: 0.9rem;
+    color: var(--steel);
+    font-weight: 500;
+  }
+  .ap-diagram {
+    display: none;
+    margin-top: clamp(1.5rem, 4vh, 3rem);
+  }
+  .ap-diagram svg {
+    width: 100%;
+    height: auto;
+    overflow: visible;
+  }
+  .ap-red path {
+    stroke-dasharray: 1;
+    stroke-dashoffset: 0;
+  }
+  .ap-steps-wrap {
+    position: relative;
+    margin-top: 2.5rem;
+  }
+  .ap-steps {
+    position: relative;
+    list-style: none;
+    margin: 0;
+    padding: 0 0 0 2.25rem;
+    display: grid;
+    gap: 2rem;
+  }
+  .ap-progress {
+    position: absolute;
+    left: 0.45rem;
+    top: 0.4rem;
+    bottom: 0.4rem;
+    width: 2px;
+    background: rgb(139 144 152 / 0.25);
+  }
+  .ap-progress > span {
+    position: absolute;
+    inset: 0;
+    background: var(--red);
+    transform-origin: top;
+  }
+  .ap-steps li {
+    position: relative;
+  }
+  .ap-tick {
+    display: none;
+  }
+  .ap-steps li::before {
+    content: '';
+    position: absolute;
+    left: calc(-2.25rem + 0.45rem - 5px);
+    top: 0.45rem;
+    width: 12px;
+    height: 12px;
+    border-radius: 50%;
+    background: var(--carbon);
+    border: 2px solid var(--red);
+  }
+  .ap-num {
+    font-size: 0.8rem;
+    font-weight: 650;
+    letter-spacing: 0.12em;
+    color: var(--red-on-dark);
+  }
+  .ap-steps h3 {
+    font-size: var(--step-1);
+    margin: 0.35rem 0 0.4rem;
+  }
+  .ap-steps p {
+    color: var(--steel);
+    font-size: 0.95rem;
+    line-height: 1.5;
+    max-width: 40ch;
+  }
+  @media (min-width: 900px) {
+    .ap-diagram {
+      display: block;
+      width: min(100%, calc((100svh - 420px) * 3.75));
+      margin-inline: auto;
+    }
+    .ap-steps {
+      grid-template-columns: repeat(5, 1fr);
+      gap: 1.5rem;
+      padding: 0;
+    }
+    .ap-steps-wrap {
+      margin-top: clamp(1.25rem, 3vh, 2rem);
+    }
+    .ap-progress,
+    .ap-steps li::before {
+      display: none;
+    }
+    .ap-steps li {
+      border-top: 1px solid var(--line-dark);
+      padding-top: 1rem;
+    }
+    .ap-tick {
+      display: block;
+      position: absolute;
+      left: 0;
+      right: 0;
+      top: -1px;
+      height: 2px;
+      background: var(--red);
+      transform-origin: left;
+    }
+    .ap-steps p {
+      font-size: 0.9rem;
+    }
+  }
+  @media (min-width: 900px) and (pointer: fine) {
+    :global(html.motion) .ap-pin {
+      min-height: 100svh;
+      padding-top: calc(var(--nav-h) + clamp(1.5rem, 4vh, 3rem));
+      padding-bottom: clamp(1.5rem, 4vh, 3rem);
+      display: flex;
+      align-items: center;
+    }
+    :global(html.motion) .ap-pin > .wrap {
+      width: 100%;
+    }
+  }
+</style>

@@ -1,0 +1,113 @@
+---
+import Base from '../layouts/Base.astro';
+import { company, contact } from '../config/site';
+// DRAFT. Have this reviewed against the Data Privacy Act of 2012 (RA 10173) and its IRR before launch.
+const updated = 'November 29, 2026';
+---
+
+<Base
+  title="Privacy Notice"
+  description="How Infinitair Industrial Systems Corp. collects, uses, and protects the personal information you send through this website."
+  light
+>
+  <section class="page-head band-carbon" data-intro>
+    <div class="wrap">
+      <p class="eyebrow" data-reveal>Privacy Notice</p>
+      <h1><span class="mask-line"><span>How we handle your details.</span></span></h1>
+      <p class="lede" data-reveal>Last updated {updated}.</p>
+    </div>
+  </section>
+
+  <article class="section band-bone">
+    <div class="wrap prose">
+      <p>
+        {company.legalName} ("Infinitair", "we") respects your privacy. This notice explains what personal information we
+        collect through this website, why, and your rights under the Data Privacy Act of 2012 (Republic Act No. 10173).
+      </p>
+
+      <h2>What we collect</h2>
+      <p>When you send a request through our contact form, we collect:</p>
+      <ul>
+        <li>Your name, company, mobile or Viber number, and email address if you give one</li>
+        <li>Your plant location and the details of your request, such as equipment brand, model, and running hours</li>
+        <li>A nameplate photo, if you choose to upload one</li>
+      </ul>
+      <p>
+        We also collect basic technical data needed to keep the site secure and working, such as anti-spam checks. We do
+        not use advertising cookies.
+      </p>
+
+      <h2>Why we collect it</h2>
+      <ul>
+        <li>To respond to your request: quotes, sizing, maintenance, installation, parts, and breakdown support</li>
+        <li>To schedule and carry out service visits and send you service reports</li>
+        <li>To keep records of the equipment we supply and maintain for you</li>
+      </ul>
+      <p>We process this information based on your consent and, once you are a client, to perform our agreement with you.</p>
+
+      <h2>Who sees it</h2>
+      <p>
+        Your request goes to our sales or service team, depending on what you ask for. We use trusted service providers
+        to deliver form emails and protect the site from spam. They process data only on our instructions. We do not
+        sell your information.
+      </p>
+
+      <h2>How long we keep it</h2>
+      <p>
+        We keep inquiry records for [retention period] and client service records for as long as we maintain your
+        equipment, unless the law requires otherwise. After that, we delete or anonymize them.
+      </p>
+
+      <h2>How we protect it</h2>
+      <p>
+        Access is limited to the people who need it to serve you. We use reasonable organizational, physical, and
+        technical measures to protect your information.
+      </p>
+
+      <h2>Your rights</h2>
+      <p>
+        You have the right to be informed, to access, correct, or erase your information, to object to processing, to
+        withdraw consent, to data portability, and to file a complaint with the National Privacy Commission.
+      </p>
+
+      <h2>Contact our Data Protection Officer</h2>
+      <p>
+        [DPO name]<br />
+        Email: <a href={`mailto:${contact.email}`}>{contact.email}</a><br />
+        Phone: <a href={`tel:${contact.phoneE164}`}>{contact.phoneDisplay}</a>
+      </p>
+    </div>
+  </article>
+</Base>
+
+<style>
+  .prose {
+    max-width: 760px;
+  }
+  .prose h2 {
+    font-size: var(--step-2);
+    margin: 2.75rem 0 0.9rem;
+  }
+  .prose p,
+  .prose li {
+    line-height: 1.7;
+  }
+  .prose p + p,
+  .prose ul + p,
+  .prose p + ul {
+    margin-top: 1rem;
+  }
+  .prose ul {
+    padding-left: 1.2rem;
+    margin: 0;
+    display: grid;
+    gap: 0.4rem;
+  }
+  .prose li::marker {
+    color: var(--red);
+  }
+  .prose a {
+    color: var(--red);
+    font-weight: 600;
+  }
+</style>

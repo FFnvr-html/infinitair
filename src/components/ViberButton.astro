@@ -1,0 +1,16 @@
+---
+/**
+ * "Message us on Viber". On touch devices the link opens the Viber app.
+ * On desktop, the script in Base.astro intercepts it and opens a popover with
+ * the number and a QR code, because a bare viber:// link does nothing on PCs without Viber.
+ */
+import Icon from './Icon.astro';
+import { viberLink } from '../config/site';
+interface Props {
+  class?: string;
+  label?: string;
+}
+const { class: cls = 'btn btn-outline', label = 'Message us on Viber' } = Astro.props;
+---
+
+<a href={viberLink} class={cls} data-viber aria-haspopup="dialog"><Icon name="chat" />{label}</a>

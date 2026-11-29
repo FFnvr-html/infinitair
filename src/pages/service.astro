@@ -1,0 +1,351 @@
+---
+import Base from '../layouts/Base.astro';
+import PageHead from '../components/PageHead.astro';
+import CtaBand from '../components/CtaBand.astro';
+import Icon from '../components/Icon.astro';
+import { contact, coverage, coverageSentence, features, tel } from '../config/site';
+
+const pillars = [
+  {
+    title: 'Preventive maintenance',
+    text: 'Planned visits built around your production calendar, so problems get caught during scheduled stops, not mid-shift.',
+    link: { href: '/contact?type=maintenance', label: 'Set up a maintenance plan' },
+  },
+  {
+    title: 'Breakdown repair',
+    text: 'Line down? Call us directly. We troubleshoot fast and get an engineer to your site.',
+    link: { href: tel, label: 'Call now' },
+  },
+  {
+    title: 'Installation and piping',
+    text: 'Compressor room layout, receivers, dryers, and header piping, designed and installed as one system.',
+    link: { href: '/contact?type=installation', label: 'Plan an installation' },
+  },
+  {
+    title: 'Parts and consumables',
+    text: 'Filters, separators, lubricants, and wear parts, matched to your unit.',
+    link: { href: '/contact?type=parts', label: 'Order parts' },
+  },
+];
+
+// Guillermo fills in the items and intervals. No running-hour figures until he sets them.
+const checklist = {
+  routine: ['[Item to be set by Guillermo]', '[Item]', '[Item]', '[Item]', '[Item]'],
+  major: ['[Item to be set by Guillermo]', '[Item]', '[Item]', '[Item]', '[Item]'],
+};
+
+const steps = [
+  { title: 'Reach us', text: 'Call, message us on Viber, or send the form.' },
+  { title: 'We come to you', text: 'An engineer diagnoses and services your unit on site.' },
+  { title: 'You get the report', text: 'A signed service report and your next maintenance date.' },
+];
+---
+
+<Base
+  title="Service and maintenance for industrial air compressors"
+  description="Preventive maintenance, breakdown repair, installation, piping, and parts for rotary screw compressors. Same-week dispatch across Calabarzon."
+  bodyClass="has-callbar"
+>
+  <PageHead eyebrow="Service and maintenance" lines={['Downtime costs more', 'than maintenance.']}>
+    <p class="lede" data-reveal>
+      Scheduled maintenance, breakdown repair, and installation from engineers with 40+ years on the floor. Same-week
+      dispatch across Calabarzon.
+    </p>
+    <div class="btn-row head-ctas" data-reveal>
+      <a href="/contact?type=maintenance" class="btn btn-primary btn-lg">Schedule maintenance</a>
+      <a href={tel} class="btn btn-outline btn-lg tnum"><Icon name="phone" />Breakdown? Call {contact.phoneDisplay}</a>
+    </div>
+  </PageHead>
+
+  <section class="section band-graphite">
+    <div class="wrap pillars">
+      {
+        pillars.map((p, i) => (
+          <article class="card on-carbon hoverable pillar" data-reveal>
+            <span class="pill-num tnum">0{i + 1}</span>
+            <h2>{p.title}</h2>
+            <p class="muted">{p.text}</p>
+            <a href={p.link.href} class="text-link">
+              {p.link.label} <Icon name={p.link.href.startsWith('tel:') ? 'phone' : 'arrow'} />
+            </a>
+          </article>
+        ))
+      }
+    </div>
+  </section>
+
+  {
+    features.freeAssessment && (
+      <section class="section band-carbon">
+        <div class="wrap">
+          <div class="amber-card assess" data-reveal>
+            <div class="stack">
+              <p class="eyebrow">Free site assessment</p>
+              <h2>Get a free air system assessment</h2>
+              <p class="lede">
+                Most plants lose air to leaks and pressure drops they never see. We'll find them and show you what
+                they're costing you.
+              </p>
+            </div>
+            <div class="stack">
+              <ul class="ticks">
+                <li>
+                  <Icon name="check" />
+                  Leak detection across your air lines
+                </li>
+                <li>
+                  <Icon name="check" />
+                  Pressure drop check from compressor to point of use
+                </li>
+                <li>
+                  <Icon name="check" />
+                  Sizing and efficiency review of your current setup
+                </li>
+              </ul>
+              <a href="/contact?type=audit" class="btn btn-primary">
+                Book a free assessment <Icon name="arrow" />
+              </a>
+            </div>
+          </div>
+        </div>
+      </section>
+    )
+  }
+
+  <section class="section band-bone">
+    <div class="wrap">
+      <div class="check-head stack">
+        <h2 data-reveal>What a maintenance visit covers</h2>
+        <p class="lede" data-reveal>
+          Every visit ends with a signed service report, so you know exactly what was checked and what comes next.
+        </p>
+      </div>
+      <div class="check-cols">
+        <div data-reveal>
+          <h3>Routine service</h3>
+          <ul class="checklist">{checklist.routine.map((c) => <li><Icon name="check" />{c}</li>)}</ul>
+        </div>
+        <div data-reveal>
+          <h3>Major service</h3>
+          <ul class="checklist">{checklist.major.map((c) => <li><Icon name="check" />{c}</li>)}</ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section band-carbon">
+    <div class="wrap how">
+      <div>
+        <h2 data-mask><span class="mask-line"><span>How it works</span></span></h2>
+        <ol class="steps">
+          {
+            steps.map((s, i) => (
+              <li data-reveal>
+                <span class="step-num tnum">Step {i + 1}</span>
+                <h3>{s.title}</h3>
+                <p class="muted">{s.text}</p>
+              </li>
+            ))
+          }
+        </ol>
+      </div>
+      <aside class="coverage card" data-reveal>
+        <Icon name="pin" class="cov-icon" />
+        <h3>Where we work</h3>
+        <p class="muted">
+          {coverageSentence}, and {coverage.extra}, including PEZA ecozones and industrial parks.
+        </p>
+        {features.showBrandsLine && <p>We service Sollant and other major screw compressor brands.</p>}
+      </aside>
+    </div>
+  </section>
+
+  <CtaBand
+    title="Line down, or planning ahead?"
+    note={`For breakdowns, call ${contact.phoneDisplay}. For maintenance plans, send your unit details and we'll build a schedule.`}
+    primaryHref="/contact?type=maintenance"
+    primaryLabel="Request a service quote"
+  />
+
+  <a href={tel} class="callbar"><Icon name="phone" />Call now <span class="tnum">{contact.phoneDisplay}</span></a>
+</Base>
+
+<style>
+  .head-ctas {
+    margin-top: 2rem !important;
+  }
+  .pillars {
+    display: grid;
+    gap: 1.25rem;
+  }
+  @media (min-width: 820px) {
+    .pillars {
+      grid-template-columns: 1fr 1fr;
+    }
+  }
+  .pillar {
+    display: grid;
+    gap: 0.9rem;
+    align-content: start;
+    padding: clamp(1.75rem, 3.5vw, 2.75rem);
+  }
+  .pillar h2 {
+    font-size: var(--step-2);
+  }
+  .pillar .text-link {
+    justify-self: start;
+    margin-top: 0.5rem;
+  }
+  .pill-num {
+    font-size: 0.85rem;
+    font-weight: 650;
+    color: var(--red-on-dark);
+  }
+
+  .assess {
+    display: grid;
+    gap: 2rem;
+  }
+  @media (min-width: 900px) {
+    .assess {
+      grid-template-columns: 1.2fr 1fr;
+      align-items: end;
+    }
+  }
+  .ticks,
+  .checklist {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: grid;
+    gap: 0.75rem;
+  }
+  .ticks li,
+  .checklist li {
+    display: flex;
+    gap: 0.7rem;
+  }
+  .ticks :global(svg),
+  .checklist :global(svg) {
+    width: 20px;
+    height: 20px;
+    flex: none;
+    color: var(--amber);
+    margin-top: 0.2rem;
+  }
+  .checklist :global(svg) {
+    color: var(--red);
+  }
+
+  .check-head {
+    margin-bottom: clamp(2rem, 4vw, 3rem);
+  }
+  .check-cols {
+    display: grid;
+    gap: 1.25rem;
+  }
+  @media (min-width: 820px) {
+    .check-cols {
+      grid-template-columns: 1fr 1fr;
+    }
+  }
+  .check-cols > div {
+    background: var(--white);
+    border-radius: var(--radius);
+    box-shadow: 0 0 0 1px var(--line-light);
+    padding: clamp(1.5rem, 3vw, 2.25rem);
+  }
+  .check-cols h3 {
+    font-size: var(--step-1);
+    padding-bottom: 1rem;
+    margin-bottom: 1.25rem;
+    border-bottom: 2px solid var(--carbon);
+  }
+
+  .how {
+    display: grid;
+    gap: 3rem;
+  }
+  @media (min-width: 900px) {
+    .how {
+      grid-template-columns: 1.4fr 1fr;
+      align-items: start;
+    }
+  }
+  .steps {
+    list-style: none;
+    padding: 0;
+    margin: 2.5rem 0 0;
+    display: grid;
+    gap: 1.75rem;
+  }
+  @media (min-width: 640px) {
+    .steps {
+      grid-template-columns: repeat(3, 1fr);
+    }
+  }
+  .steps li {
+    border-top: 2px solid var(--red);
+    padding-top: 1.1rem;
+  }
+  .step-num {
+    font-size: 0.78rem;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--steel);
+    font-weight: 600;
+  }
+  .steps h3 {
+    font-size: var(--step-1);
+    margin: 0.5rem 0;
+  }
+  .coverage {
+    display: grid;
+    gap: 0.75rem;
+  }
+  .coverage h3 {
+    font-size: var(--step-1);
+  }
+  .coverage :global(.cov-icon) {
+    width: 28px;
+    height: 28px;
+    color: var(--red-on-dark);
+  }
+
+  .callbar {
+    position: fixed;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    z-index: 90;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.6rem;
+    min-height: 58px;
+    padding-bottom: env(safe-area-inset-bottom);
+    background: var(--red);
+    color: var(--white);
+    font-weight: 700;
+    text-decoration: none;
+  }
+  .callbar :global(svg) {
+    width: 20px;
+    height: 20px;
+  }
+  .callbar span {
+    font-weight: 500;
+    opacity: 0.9;
+  }
+  :global(body.has-callbar) {
+    padding-bottom: 58px;
+  }
+  @media (min-width: 900px) {
+    .callbar {
+      display: none;
+    }
+    :global(body.has-callbar) {
+      padding-bottom: 0;
+    }
+  }
+</style>

@@ -1,0 +1,25 @@
+---
+/**
+ * Infinitair logo mark: open gauge ring flowing into an infinity loop, with a Signal red needle.
+ * Body uses currentColor (white on dark, steel on placeholders); the needle is always red.
+ */
+import { MARK_BODY, MARK_NEEDLE, MARK_RATIO, MARK_VIEWBOX } from '../assets/brand/mark-paths';
+interface Props {
+  /** Height in px. Width follows the mark's proportions. */
+  size?: number;
+  class?: string;
+}
+const { size = 32, class: cls } = Astro.props;
+---
+
+<svg
+  class={cls}
+  width={Math.round(size * MARK_RATIO)}
+  height={size}
+  viewBox={MARK_VIEWBOX}
+  aria-hidden="true"
+  focusable="false"
+>
+  <path fill="currentColor" fill-rule="evenodd" d={MARK_BODY}></path>
+  <path fill="#D7191F" fill-rule="evenodd" d={MARK_NEEDLE}></path>
+</svg>

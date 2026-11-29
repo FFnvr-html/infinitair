@@ -1,0 +1,106 @@
+---
+/** Large hero pressure gauge, 0 to 10 bar over 270°. Needle animated in motion.ts. */
+const cx = 250;
+const cy = 250;
+const polar = (deg: number, r: number) => {
+  const a = ((deg - 90) * Math.PI) / 180; // 0° = straight up
+  return [cx + r * Math.cos(a), cy + r * Math.sin(a)];
+};
+const angle = (v: number) => -135 + v * 27;
+const arc = (from: number, to: number, r: number) => {
+  const [x1, y1] = polar(angle(from), r);
+  const [x2, y2] = polar(angle(to), r);
+  const large = (to - from) * 27 > 180 ? 1 : 0;
+  return `M${x1.toFixed(2)} ${y1.toFixed(2)}A${r} ${r} 0 ${large} 1 ${x2.toFixed(2)} ${y2.toFixed(2)}`;
+};
+const ticks = Array.from({ length: 51 }, (_, i) => {
+  const v = i / 5;
+  const major = i % 5 === 0;
+  const [x1, y1] = polar(angle(v), 196);
+  const [x2, y2] = polar(angle(v), major ? 174 : 184);
+  return { x1, y1, x2, y2, major };
+});
+const nums = Array.from({ length: 11 }, (_, v) => {
+  const [x, y] = polar(angle(v), 150);
+  return { v, x, y };
+});
+---
+
+<div class="hg" data-tilt>
+  <svg viewBox="0 0 500 500" class="hg-svg" aria-hidden="true">
+    <defs>
+      <radialGradient id="hg-face" cx="50%" cy="42%" r="60%">
+        <stop offset="0%" stop-color="#23262b"></stop>
+        <stop offset="100%" stop-color="#121316"></stop>
+      </radialGradient>
+    </defs>
+    <circle cx={cx} cy={cy} r="236" fill="none" stroke="rgb(139 144 152 / 0.16)" stroke-width="1"></circle>
+    <circle cx={cx} cy={cy} r="222" fill="url(#hg-face)" stroke="rgb(139 144 152 / 0.35)" stroke-width="2"></circle>
+    <path d={arc(0, 10, 206)} fill="none" stroke="rgb(139 144 152 / 0.25)" stroke-width="2"></path>
+    <path d={arc(8.5, 10, 206)} fill="none" stroke="#D7191F" stroke-width="6" stroke-linecap="butt"></path>
+    <path d={arc(6, 8.5, 206)} fill="none" stroke="#E8A33D" stroke-width="2" opacity="0.7"></path>
+    {
+      ticks.map((t) => (
+        <line
+          x1={t.x1}
+          y1={t.y1}
+          x2={t.x2}
+          y2={t.y2}
+          stroke={t.major ? '#F3F3F1' : '#8B9098'}
+          stroke-width={t.major ? 3 : 1.4}
+          stroke-linecap="round"
+          opacity={t.major ? 0.9 : 0.6}
+        />
+      ))
+    }
+    {
+      nums.map((n) => (
+        <text x={n.x} y={n.y} class="hg-num" text-anchor="middle" dominant-baseline="central">
+          {n.v}
+        </text>
+      ))
+    }
+    <text x={cx} y="345" class="hg-unit" text-anchor="middle">bar</text>
+    <text x={cx} y="392" class="hg-read" text-anchor="middle" data-hero-read>7.4</text>
+    <g data-hero-needle transform={`rotate(${angle(7.4)} ${cx} ${cy})`}>
+      <path d={`M${cx - 5} ${cy + 34} L${cx} 70 L${cx + 5} ${cy + 34} Z`} fill="#D7191F"></path>
+    </g>
+    <circle cx={cx} cy={cy} r="18" fill="#0E0F11" stroke="#D7191F" stroke-width="4"></circle>
+    <circle cx={cx} cy={cy} r="5" fill="#F3F3F1"></circle>
+  </svg>
+</div>
+
+<style>
+  .hg {
+    width: 100%;
+    max-width: 520px;
+    margin-inline: auto;
+    will-change: transform;
+  }
+  .hg-svg {
+    width: 100%;
+    height: auto;
+    filter: drop-shadow(0 40px 80px rgb(0 0 0 / 0.55));
+  }
+  .hg-num {
+    fill: #f3f3f1;
+    font-family: var(--font);
+    font-size: 22px;
+    font-weight: 600;
+    font-variant-numeric: tabular-nums;
+  }
+  .hg-unit {
+    fill: var(--steel);
+    font-family: var(--font);
+    font-size: 18px;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+  }
+  .hg-read {
+    fill: #f3f3f1;
+    font-family: var(--font);
+    font-size: 40px;
+    font-weight: 700;
+    font-variant-numeric: tabular-nums;
+  }
+</style>

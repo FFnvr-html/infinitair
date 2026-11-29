@@ -1,0 +1,30 @@
+---
+import ViberButton from './ViberButton.astro';
+interface Props {
+  title: string;
+  note?: string;
+  primaryHref?: string;
+  primaryLabel?: string;
+  band?: 'graphite' | 'carbon';
+}
+const {
+  title,
+  note,
+  primaryHref = '/contact?type=quote',
+  primaryLabel = 'Request a quote',
+  band = 'graphite',
+} = Astro.props;
+---
+
+<section class={`section cta-band band-${band}`}>
+  <div class="wrap inner">
+    <div class="stack" data-reveal>
+      <h2>{title}</h2>
+      {note && <p class="lede"><slot name="note">{note}</slot></p>}
+    </div>
+    <div class="btn-row" data-reveal>
+      <a href={primaryHref} class="btn btn-primary">{primaryLabel}</a>
+      <ViberButton />
+    </div>
+  </div>
+</section>

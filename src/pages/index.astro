@@ -1,0 +1,451 @@
+---
+import Base from '../layouts/Base.astro';
+import HeroGauge from '../components/HeroGauge.astro';
+import AirPath from '../components/AirPath.astro';
+import ViberButton from '../components/ViberButton.astro';
+import CtaBand from '../components/CtaBand.astro';
+import PhotoSlot from '../components/PhotoSlot.astro';
+import Icon from '../components/Icon.astro';
+import { contact, features, team } from '../config/site';
+
+const equipment = [
+  {
+    title: 'Fixed-speed rotary screw',
+    text: 'For steady, continuous loads running full shifts.',
+    href: '/products#fixed-speed',
+    illo: 'fixed',
+  },
+  {
+    title: 'Variable speed drive (VSD)',
+    text: 'For fluctuating demand. Cuts power use when your load drops.',
+    href: '/products#vsd',
+    illo: 'vsd',
+  },
+  {
+    title: 'Air dryers and receivers',
+    text: 'Clean, dry, stable air for everything downstream.',
+    href: '/products#dryers-receivers',
+    illo: 'treat',
+  },
+];
+
+const services = [
+  {
+    title: 'Preventive maintenance',
+    text: 'Scheduled inspections, oil and filter changes, and wear checks before they turn into downtime.',
+  },
+  {
+    title: 'Breakdown repair',
+    text: 'Call us directly. You get an engineer who knows your unit, not a ticket number.',
+  },
+  {
+    title: 'Installation and piping',
+    text: 'Sizing, layout, piping, and commissioning, done right the first time.',
+  },
+];
+
+// Long, gently waving lines for the hero airflow background.
+const flowLines = Array.from({ length: 7 }, (_, i) => {
+  const y = 60 + i * 95;
+  const amp = 10 + (i % 3) * 6;
+  let d = `M0 ${y}`;
+  for (let x = 0; x < 2400; x += 300) d += ` q75 ${-amp} 150 0 t150 0`;
+  return { d, dur: 26 + i * 4, op: 0.05 + (i % 3) * 0.025 };
+});
+---
+
+<Base
+  title="Infinitair | Industrial air compressors, installation and service in Calabarzon"
+  description="Rotary screw compressors, installation, and maintenance for plants in Cavite, Laguna, and Batangas, from a team with 40+ years on Philippine factory floors."
+>
+  <!-- 1. Hero -->
+  <section class="hero band-carbon" data-intro>
+    <svg class="flow" viewBox="0 0 2400 720" preserveAspectRatio="none" aria-hidden="true">
+      {
+        flowLines.map((l) => (
+          <path d={l.d} stroke="#8B9098" stroke-width="1.5" fill="none" style={`--dur:${l.dur}s;opacity:${l.op}`} />
+        ))
+      }
+    </svg>
+    <div class="wrap hero-grid">
+      <div class="hero-copy">
+        <p class="eyebrow" data-reveal>Industrial air systems · Calabarzon</p>
+        <h1>
+          <span class="mask-line"><span>Your plant runs on air.</span></span>
+          <span class="mask-line"><span>We keep it running.</span></span>
+        </h1>
+        <p class="lede" data-reveal>
+          Rotary screw compressors, installation, and maintenance from a team with 40+ years on Philippine factory
+          floors.
+        </p>
+        <div class="btn-row" data-reveal>
+          <a href="/contact?type=quote" class="btn btn-primary btn-lg">Request a quote <Icon name="arrow" /></a>
+          <ViberButton class="btn btn-outline btn-lg" />
+        </div>
+      </div>
+      <div class="hero-visual" data-reveal>
+        <HeroGauge />
+      </div>
+    </div>
+  </section>
+
+  <!-- 2. Credibility bar -->
+  <section class="cred band-graphite" aria-label="Why plants choose Infinitair">
+    <div class="wrap">
+      <dl class="cred-grid">
+        <div data-reveal>
+          <dt><span class="tnum" data-count="40" data-suffix="+">40+</span> years</dt>
+          <dd>Combined compressor sales and engineering experience</dd>
+        </div>
+        <div data-reveal>
+          <dt>Calabarzon</dt>
+          <dd>Serving Cavite, Laguna, Batangas, and nearby ecozones</dd>
+        </div>
+        <div data-reveal>
+          <dt>Same-week</dt>
+          <dd>Maintenance and service dispatch</dd>
+        </div>
+        <div data-reveal>
+          <dt>Turnkey</dt>
+          <dd>Sizing, installation, piping, and after-sales support</dd>
+        </div>
+      </dl>
+    </div>
+  </section>
+
+  <!-- 3. Signature: how air reaches your line -->
+  <AirPath />
+
+  <!-- 4. Equipment overview -->
+  <section class="section band-carbon rule-top">
+    <div class="wrap">
+      <div class="sec-head">
+        <h2 data-mask><span class="mask-line"><span>Equipment sized to your demand</span></span></h2>
+        <p class="lede" data-reveal>Tell us your load and we'll match the machine. No oversizing, no guesswork.</p>
+      </div>
+      <div class="equip-grid">
+        {
+          equipment.map((e) => (
+            <a href={e.href} class="card hoverable equip" data-reveal>
+              <div class="card-media equip-media">
+                <svg viewBox="0 0 240 150" fill="none" stroke="#8B9098" stroke-width="2" stroke-linejoin="round" aria-hidden="true">
+                  {e.illo === 'fixed' && (
+                    <g>
+                      <rect x="40" y="30" width="160" height="96" rx="6" />
+                      <circle cx="88" cy="78" r="26" />
+                      <circle cx="88" cy="78" r="8" stroke="#D7191F" />
+                      <path d="M140 46 V110 M152 46 V110 M164 46 V110 M176 46 V110" />
+                      <path d="M40 126 V136 M200 126 V136" />
+                    </g>
+                  )}
+                  {e.illo === 'vsd' && (
+                    <g>
+                      <rect x="40" y="30" width="160" height="96" rx="6" />
+                      <rect x="58" y="46" width="60" height="38" rx="3" />
+                      <path d="M64 72 q7 -18 14 0 t14 0 t14 0" stroke="#D7191F" />
+                      <path d="M140 46 V110 M152 46 V110 M164 46 V110 M176 46 V110" />
+                      <path d="M58 100 H118 M58 110 H100" />
+                      <path d="M40 126 V136 M200 126 V136" />
+                    </g>
+                  )}
+                  {e.illo === 'treat' && (
+                    <g>
+                      <rect x="44" y="40" width="58" height="96" rx="5" />
+                      <path d="M73 62 V86 M62 68 L84 80 M84 68 L62 80" />
+                      <path d="M73 102 c-6 8 -6 14 0 17 c6 -3 6 -9 0 -17 Z" stroke="#D7191F" />
+                      <rect x="140" y="22" width="56" height="114" rx="28" />
+                      <circle cx="168" cy="14" r="8" />
+                      <path d="M102 88 H140" stroke="#D7191F" />
+                    </g>
+                  )}
+                </svg>
+              </div>
+              <h3>{e.title}</h3>
+              <p class="muted">{e.text}</p>
+              <span class="text-link">View specs <Icon name="arrow" /></span>
+            </a>
+          ))
+        }
+      </div>
+    </div>
+  </section>
+
+  <!-- 5. Service block -->
+  <section class="section band-graphite">
+    <div class="wrap svc-grid">
+      <div class="stack" style="--stack:1.5rem">
+        <p class="eyebrow" data-reveal>Service and maintenance</p>
+        <h2 data-mask>
+          <span class="mask-line"><span>We don't disappear</span></span><span class="mask-line"><span>after delivery.</span></span>
+        </h2>
+        <p class="lede" data-reveal>
+          Most compressor failures are maintenance failures. We build a service schedule around your production
+          calendar, and we pick up when something breaks.
+        </p>
+        <p data-reveal><a href="/service" class="text-link">See service plans <Icon name="arrow" /></a></p>
+      </div>
+      <ul class="svc-rows">
+        {
+          services.map((s, i) => (
+            <li class="card on-carbon hoverable" data-reveal>
+              <span class="svc-num tnum">0{i + 1}</span>
+              <div>
+                <h3>{s.title}</h3>
+                <p class="muted">{s.text}</p>
+              </div>
+            </li>
+          ))
+        }
+      </ul>
+    </div>
+  </section>
+
+  <!-- 6. Free assessment (toggle in src/config/site.ts) -->
+  {
+    features.freeAssessment && (
+      <section class="section band-carbon assess">
+        <div class="wrap">
+          <div class="amber-card" data-reveal>
+            <p class="eyebrow">Free site assessment</p>
+            <h3>Find out what your air system is really costing you.</h3>
+            <p class="lede">
+              We'll check your setup for leaks, pressure drops, and oversized equipment. You keep the findings, whether
+              you buy from us or not.
+            </p>
+            <a href="/contact?type=audit" class="btn btn-primary">
+              Book a free assessment <Icon name="arrow" />
+            </a>
+          </div>
+        </div>
+      </section>
+    )
+  }
+
+  <!-- 7. Why Infinitair -->
+  <section class:list={['section band-carbon', !features.freeAssessment && 'rule-top']}>
+    <div class="wrap why-grid">
+      <div data-reveal>
+        <PhotoSlot label="On-site team portrait, Apertra" ratio="5 / 4" />
+      </div>
+      <div class="stack" style="--stack:1.5rem">
+        <h2 data-mask>
+          <span class="mask-line"><span>A new company.</span></span><span class="mask-line"><span>A veteran team.</span></span>
+        </h2>
+        <p data-reveal>
+          Infinitair was founded by people who've spent decades selling, installing, and repairing compressed air
+          systems across Philippine industry. Our Sales Director has {team.joseph.years} years matching plants to the right
+          equipment. Our Technical Lead has {team.guillermo.years} years diagnosing machines on the factory floor.
+        </p>
+        <p data-reveal class="muted">
+          We started Infinitair to offer what we always wanted to give our clients: straight answers, properly sized
+          equipment, and service that actually shows up.
+        </p>
+        <p data-reveal><a href="/about" class="text-link">Meet the team <Icon name="arrow" /></a></p>
+      </div>
+    </div>
+  </section>
+
+  <!-- 8. Bottom conversion band -->
+  <CtaBand
+    title="Need a quote or help sizing a unit?"
+    note={`We serve Cavite, Laguna, and the rest of Calabarzon. Expect a reply within ${contact.replyHours} business hours.`}
+  />
+</Base>
+
+<style>
+  .hero {
+    position: relative;
+    overflow: hidden;
+    padding-top: calc(var(--nav-h) + clamp(2.5rem, 7vw, 5rem));
+    padding-bottom: clamp(3.5rem, 7vw, 6rem);
+    min-height: min(100svh, 980px);
+    display: flex;
+    align-items: center;
+  }
+  .flow {
+    position: absolute;
+    inset: 0;
+    width: 200%;
+    height: 100%;
+    pointer-events: none;
+  }
+  :global(html.motion) .flow path {
+    animation: drift var(--dur) linear infinite;
+  }
+  @keyframes drift {
+    to {
+      /* user units: half of the 2400-wide viewBox, one seamless wave period multiple */
+      transform: translateX(-1200px);
+    }
+  }
+  .hero-grid {
+    position: relative;
+    display: grid;
+    gap: clamp(2.5rem, 5vw, 4rem);
+    align-items: center;
+  }
+  .hero-copy > * + * {
+    margin-top: 1.5rem;
+  }
+  .hero-copy .btn-row {
+    margin-top: 2.25rem;
+  }
+  .hero h1 {
+    max-width: 14ch;
+  }
+  .hero-visual {
+    max-width: 440px;
+    width: 100%;
+    margin-inline: auto;
+  }
+  @media (min-width: 980px) {
+    .hero-grid {
+      grid-template-columns: 6fr 4fr;
+    }
+    .hero-visual {
+      max-width: none;
+    }
+  }
+  @media (max-width: 979px) {
+    .hero-visual {
+      max-width: 300px;
+    }
+  }
+
+  .cred {
+    padding-block: clamp(2.25rem, 4vw, 3rem);
+  }
+  .cred-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    margin: 0;
+    gap: 1.75rem 0;
+  }
+  .cred-grid > div {
+    padding-inline: clamp(1rem, 2.5vw, 2rem);
+    border-left: 1px solid rgb(139 144 152 / 0.3);
+  }
+  .cred-grid > div:nth-child(odd) {
+    border-left: 0;
+    padding-left: 0;
+  }
+  @media (min-width: 900px) {
+    .cred-grid {
+      grid-template-columns: repeat(4, 1fr);
+    }
+    .cred-grid > div:nth-child(odd) {
+      border-left: 1px solid rgb(139 144 152 / 0.3);
+      padding-left: clamp(1rem, 2.5vw, 2rem);
+    }
+    .cred-grid > div:first-child {
+      border-left: 0;
+      padding-left: 0;
+    }
+  }
+  .cred dt {
+    font-size: var(--step-2);
+    font-weight: 740;
+    font-variation-settings: 'wdth' 115;
+    line-height: 1.1;
+  }
+  .cred dd {
+    margin: 0.4rem 0 0;
+    color: var(--steel);
+    font-size: 0.92rem;
+    line-height: 1.45;
+  }
+
+  .sec-head {
+    display: grid;
+    gap: 1.25rem;
+    margin-bottom: clamp(2.5rem, 5vw, 3.5rem);
+  }
+  @media (min-width: 900px) {
+    .sec-head {
+      grid-template-columns: 1.2fr 1fr;
+      align-items: end;
+    }
+  }
+  .equip-grid {
+    display: grid;
+    gap: 1.25rem;
+  }
+  @media (min-width: 820px) {
+    .equip-grid {
+      grid-template-columns: repeat(3, 1fr);
+    }
+  }
+  .equip {
+    display: grid;
+    gap: 0.8rem;
+    align-content: start;
+    text-decoration: none;
+  }
+  .equip-media {
+    background: var(--carbon);
+    margin-bottom: 0.75rem;
+    aspect-ratio: 16 / 10;
+    display: grid;
+    place-items: center;
+  }
+  .equip-media svg {
+    width: 70%;
+  }
+  .equip h3 {
+    font-size: var(--step-1);
+  }
+  .equip .text-link {
+    margin-top: 0.5rem;
+    justify-self: start;
+  }
+
+  .svc-grid {
+    display: grid;
+    gap: clamp(2.5rem, 5vw, 4rem);
+  }
+  @media (min-width: 900px) {
+    .svc-grid {
+      grid-template-columns: 1fr 1.1fr;
+      align-items: center;
+    }
+  }
+  .svc-rows {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: grid;
+    gap: 0.9rem;
+  }
+  .svc-rows li {
+    display: grid;
+    grid-template-columns: auto 1fr;
+    gap: 1.25rem;
+  }
+  .svc-rows h3 {
+    font-size: var(--step-1);
+    margin-bottom: 0.35rem;
+  }
+  .svc-num {
+    font-size: 0.85rem;
+    font-weight: 650;
+    color: var(--red-on-dark);
+    padding-top: 0.3rem;
+  }
+
+  .assess .amber-card {
+    display: grid;
+    gap: 1.25rem;
+    justify-items: start;
+  }
+
+  .why-grid {
+    display: grid;
+    gap: clamp(2.5rem, 5vw, 4.5rem);
+    align-items: center;
+  }
+  @media (min-width: 900px) {
+    .why-grid {
+      grid-template-columns: 1fr 1fr;
+    }
+  }
+</style>

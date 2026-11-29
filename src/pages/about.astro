@@ -1,0 +1,224 @@
+---
+import Base from '../layouts/Base.astro';
+import PageHead from '../components/PageHead.astro';
+import CtaBand from '../components/CtaBand.astro';
+import PhotoSlot from '../components/PhotoSlot.astro';
+import { company, coverage, coverageSentence, features, team } from '../config/site';
+
+const callouts = [
+  { big: '40+ years', count: 40, small: 'Combined industry experience' },
+  { big: 'Calabarzon', small: 'Based in Cavite, working across the industrial belt' },
+  { big: 'Same-week', small: 'Maintenance dispatch' },
+];
+
+const people = [
+  {
+    ...team.joseph,
+    bio: `${team.joseph.years} years helping Philippine plants choose the right compressed air systems. He sizes equipment to the actual load, not the biggest invoice.`,
+  },
+  {
+    ...team.guillermo,
+    bio: `${team.guillermo.years} years installing, troubleshooting, and maintaining screw compressors on factory floors. If your unit has a problem, he's probably fixed it before.`,
+  },
+];
+
+const values = [
+  {
+    title: 'Right-sized equipment',
+    text: 'We spec for your actual load. An oversized compressor wastes power every hour it runs.',
+  },
+  {
+    title: 'Service comes first',
+    text: "We plan your maintenance from day one, because uptime is what you're really buying.",
+  },
+  {
+    title: 'Direct access',
+    text: 'You talk to the people who size and service your machines. No call center, no runaround.',
+  },
+];
+---
+
+<Base
+  title="About Infinitair: a new company built on decades of compressed air"
+  description="Infinitair was founded by sales and technical veterans with 40+ years combined on Philippine factory floors. The people who size your system are the ones who service it."
+>
+  <PageHead eyebrow="About Infinitair" lines={['A new company built on', 'decades of compressed air.']}>
+    <p class="lede" data-reveal>
+      Infinitair was founded by sales and technical veterans who've spent their careers on Philippine factory floors.
+      We started it to do the job the way it should be done.
+    </p>
+  </PageHead>
+
+  <section class="section band-graphite">
+    <div class="wrap exists">
+      <div class="stack" style="--stack:1.4rem">
+        <h2 data-mask>
+          <span class="mask-line"><span>Too many suppliers</span></span><span class="mask-line"><span>disappear after the sale.</span></span>
+        </h2>
+        <p data-reveal>
+          Anyone can sell a compressor. The real work starts after installation: keeping it sized right, maintained on
+          schedule, and running when your line needs it. That's usually where suppliers go quiet.
+        </p>
+        <p data-reveal class="muted">
+          Infinitair is built the other way around. The people who size your system are the same people who service it,
+          and they pick up when you call.
+        </p>
+      </div>
+      <ul class="callouts">
+        {
+          callouts.map((c) => (
+            <li class="card on-carbon" data-reveal>
+              <p class="co-big">
+                {c.count ? (
+                  <>
+                    <span class="tnum" data-count={c.count} data-suffix="+">
+                      {c.count}+
+                    </span>{' '}
+                    years
+                  </>
+                ) : (
+                  c.big
+                )}
+              </p>
+              <p class="muted">{c.small}</p>
+            </li>
+          ))
+        }
+      </ul>
+    </div>
+  </section>
+
+  <section class="section band-carbon">
+    <div class="wrap">
+      <h2 class="lead-h" data-mask><span class="mask-line"><span>The people behind your air system</span></span></h2>
+      <div class="people">
+        {
+          people.map((p) => (
+            <article class="card person" data-reveal>
+              <PhotoSlot label={`Portrait: ${p.name}, on site`} ratio="4 / 5" />
+              <div class="person-copy">
+                <h3>{p.name}</h3>
+                <p class="role">{p.role}</p>
+                <p class="muted">{p.bio}</p>
+              </div>
+            </article>
+          ))
+        }
+      </div>
+    </div>
+  </section>
+
+  <section class="section band-graphite">
+    <div class="wrap values">
+      {
+        values.map((v) => (
+          <div class="value" data-reveal>
+            <h3>{v.title}</h3>
+            <p class="muted">{v.text}</p>
+          </div>
+        ))
+      }
+    </div>
+  </section>
+
+  <section class="section band-carbon where">
+    <div class="wrap stack">
+      <p class="eyebrow" data-reveal>Where we operate</p>
+      <p class="where-line" data-reveal>
+        Based in {company.city}, Cavite. Serving plants across {coverageSentence}, and {coverage.extra}.
+      </p>
+      {features.showAccreditation && <p class="muted" data-reveal>Vendor accreditation documents available on request.</p>}
+    </div>
+  </section>
+
+  <CtaBand title="Talk directly to our team." note="Tell us about your plant. We'll take it from there." />
+</Base>
+
+<style>
+  .exists {
+    display: grid;
+    gap: 3rem;
+    align-items: center;
+  }
+  @media (min-width: 900px) {
+    .exists {
+      grid-template-columns: 1.2fr 1fr;
+      gap: 5rem;
+    }
+  }
+  .callouts {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: grid;
+    gap: 0.9rem;
+  }
+  .co-big {
+    font-size: var(--step-2);
+    font-weight: 740;
+    font-variation-settings: 'wdth' 115;
+    line-height: 1.1;
+    margin-bottom: 0.35rem;
+  }
+  .lead-h {
+    margin-bottom: clamp(2.5rem, 5vw, 3.5rem);
+  }
+  .people {
+    display: grid;
+    gap: 1.25rem;
+  }
+  @media (min-width: 820px) {
+    .people {
+      grid-template-columns: 1fr 1fr;
+    }
+  }
+  .person {
+    display: grid;
+    gap: 1.5rem;
+    align-content: start;
+  }
+  @media (min-width: 1100px) {
+    .person {
+      grid-template-columns: 0.85fr 1fr;
+      align-items: end;
+    }
+  }
+  .person h3 {
+    font-size: var(--step-2);
+  }
+  .role {
+    color: var(--red-on-dark);
+    font-weight: 620;
+    margin: 0.35rem 0 1rem;
+    font-size: 0.95rem;
+    letter-spacing: 0.02em;
+  }
+  .values {
+    display: grid;
+    gap: 2rem;
+  }
+  @media (min-width: 820px) {
+    .values {
+      grid-template-columns: repeat(3, 1fr);
+      gap: 2.5rem;
+    }
+  }
+  .value {
+    border-top: 2px solid var(--steel);
+    padding-top: 1.25rem;
+  }
+  .value h3 {
+    font-size: var(--step-1);
+    margin-bottom: 0.6rem;
+  }
+  .where {
+    padding-block: clamp(3.5rem, 7vw, 5.5rem);
+  }
+  .where-line {
+    font-size: var(--step-2);
+    font-weight: 600;
+    font-variation-settings: 'wdth' 108;
+    line-height: 1.3;
+    max-width: 32ch;
+  }
+</style>

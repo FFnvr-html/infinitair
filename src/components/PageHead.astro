@@ -1,0 +1,17 @@
+---
+/** Compact Carbon page header with masked H1 reveal. */
+interface Props {
+  eyebrow: string;
+  lines: string[];
+  class?: string;
+}
+const { eyebrow, lines, class: cls } = Astro.props;
+---
+
+<section class:list={['page-head band-carbon', cls]} data-intro>
+  <div class="wrap">
+    <p class="eyebrow" data-reveal>{eyebrow}</p>
+    <h1>{lines.map((l) => <span class="mask-line"><span>{l}</span></span>)}</h1>
+    <slot />
+  </div>
+</section>

@@ -1,0 +1,119 @@
+---
+import LogoMark from './LogoMark.astro';
+import Icon from './Icon.astro';
+import { company, contact, tel, viberLink } from '../config/site';
+---
+
+<footer class="footer band-carbon">
+  <div class="wrap grid">
+    <div class="col">
+      <a href="/" class="brand" aria-label="Infinitair home">
+        <LogoMark size={40} />
+        <span>INFINITAIR</span>
+      </a>
+      <p class="muted">
+        Industrial compressed air systems: supply, installation, and service. Based in {company.city}, Cavite.
+      </p>
+    </div>
+    <nav class="col" aria-label="Footer">
+      <p class="col-title">Pages</p>
+      <ul>
+        <li><a href="/">Home</a></li>
+        <li><a href="/products">Products</a></li>
+        <li><a href="/service">Service and Maintenance</a></li>
+        <li><a href="/about">About</a></li>
+        <li><a href="/contact">Contact</a></li>
+        <li><a href="/privacy">Privacy Notice</a></li>
+      </ul>
+    </nav>
+    <div class="col">
+      <p class="col-title">Reach us</p>
+      <ul class="reach">
+        <li><a href={tel}><Icon name="phone" /><span class="tnum">{contact.phoneDisplay}</span></a></li>
+        <li><a href={viberLink} data-viber><Icon name="chat" />Viber</a></li>
+        <li><a href={`mailto:${contact.email}`}><Icon name="mail" />{contact.email}</a></li>
+        <li><a href={contact.facebook} rel="noopener" target="_blank"><Icon name="globe" />Facebook page</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="wrap legal">
+    <p>© {company.year} {company.legalName}</p>
+    <a href="/privacy">Privacy Notice</a>
+  </div>
+</footer>
+
+<style>
+  .footer {
+    border-top: 1px solid var(--line-dark);
+    padding-top: clamp(3.5rem, 7vw, 5rem);
+  }
+  .grid {
+    display: grid;
+    gap: 2.5rem;
+  }
+  @media (min-width: 820px) {
+    .grid {
+      grid-template-columns: 1.4fr 1fr 1fr;
+    }
+  }
+  .brand {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.7rem;
+    text-decoration: none;
+    font-weight: 780;
+    font-variation-settings: 'wdth' 125;
+    letter-spacing: 0.12em;
+    font-size: 1.1rem;
+    margin-bottom: 1.1rem;
+  }
+  .col > p.muted {
+    max-width: 34ch;
+  }
+  .col-title {
+    font-size: 0.75rem;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    color: var(--steel);
+    margin-bottom: 1rem;
+    font-weight: 600;
+  }
+  ul {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: grid;
+    gap: 0.25rem;
+  }
+  li a {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.6rem;
+    text-decoration: none;
+    color: rgb(243 243 241 / 0.86);
+    min-height: 36px;
+    transition: color 0.2s;
+  }
+  li a:hover {
+    color: var(--white);
+  }
+  .reach :global(svg) {
+    width: 18px;
+    height: 18px;
+    color: var(--steel);
+  }
+  .legal {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: 1rem;
+    margin-top: clamp(3rem, 6vw, 4.5rem);
+    padding-block: 1.5rem 2rem;
+    border-top: 1px solid var(--line-dark);
+    font-size: 0.85rem;
+    color: var(--steel);
+  }
+  .legal a {
+    color: var(--steel);
+  }
+</style>

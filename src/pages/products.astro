@@ -1,0 +1,274 @@
+---
+import Base from '../layouts/Base.astro';
+import PageHead from '../components/PageHead.astro';
+import SpecTable from '../components/SpecTable.astro';
+import PhotoSlot from '../components/PhotoSlot.astro';
+import ViberButton from '../components/ViberButton.astro';
+import Icon from '../components/Icon.astro';
+import { categories } from '../data/products';
+import { features } from '../config/site';
+---
+
+<Base
+  title="Products: rotary screw compressors, VSD, dryers and receivers"
+  description="Fixed-speed and VSD rotary screw compressors, refrigerated dryers, and receiver tanks, sized for Calabarzon plants. Spec tables and quotes per model."
+  light
+>
+  <PageHead eyebrow="Equipment catalog" lines={['Compressors and air treatment,', 'sized for your plant.']}>
+    <p class="lede" data-reveal>
+      Not sure what capacity you need? Tell us your tools and shifts, and an engineer will size it for you.
+    </p>
+    <p data-reveal><a href="/contact?type=sizing" class="text-link">Get sizing help <Icon name="arrow" /></a></p>
+  </PageHead>
+
+  <div class="jump" data-jump>
+    <div class="wrap jump-inner">
+      <nav aria-label="Product categories" class="jump-tabs">
+        {categories.map((c) => <a href={`#${c.slug}`} data-jump-link={c.slug}>{c.tab}</a>)}
+      </nav>
+      <a href="/contact?type=sizing" class="jump-ask">Not sure what size? <strong>Ask an engineer</strong></a>
+    </div>
+  </div>
+
+  <div class="catalog on-light">
+    <div class="veil" data-dark-veil aria-hidden="true"></div>
+
+    {
+      categories.map((c, i) => (
+        <section id={c.slug} class="section cat" aria-labelledby={`${c.slug}-title`}>
+          <div class="wrap">
+            <div class="cat-intro">
+              <div class="stack" style="--stack:1.1rem">
+                <p class="eyebrow" data-reveal>
+                  Category 0{i + 1}
+                </p>
+                <h2 id={`${c.slug}-title`} data-reveal>
+                  {c.title}
+                </h2>
+                <p class="lede" data-reveal>
+                  {c.useCase}
+                </p>
+                <ul class="ticks" data-reveal>
+                  {c.bullets.map((b) => (
+                    <li>
+                      <Icon name="check" />
+                      {b}
+                    </li>
+                  ))}
+                </ul>
+              </div>
+              <div data-reveal>
+                <PhotoSlot label={`${c.title}, Infinitair installation`} ratio="4 / 3" />
+              </div>
+            </div>
+
+            <div class="cat-table">
+              <SpecTable category={c} />
+              <div class="cat-foot">
+                <p class="muted">{c.maxNote}</p>
+                {!features.specsSignedOff && <p class="draft">Draft figures, pending engineering sign-off.</p>}
+              </div>
+            </div>
+          </div>
+        </section>
+      ))
+    }
+  </div>
+
+  <section class="section band-graphite sizing">
+    <div class="wrap sizing-inner">
+      <div class="stack">
+        <h3 data-reveal>Don't see your exact spec?</h3>
+        <p class="lede" data-reveal>
+          We size, supply, and pipe complete air systems, including capacities not listed here. Send your requirements
+          and we'll match them.
+        </p>
+      </div>
+      <div class="btn-row" data-reveal>
+        <a href="/contact?type=quote" class="btn btn-primary">Request a quote</a>
+        <ViberButton />
+      </div>
+    </div>
+  </section>
+</Base>
+
+<script>
+  // Highlight the category tab in view.
+  const links = new Map(
+    Array.from(document.querySelectorAll<HTMLAnchorElement>('[data-jump-link]')).map((a) => [a.dataset.jumpLink!, a]),
+  );
+  const io = new IntersectionObserver(
+    (entries) => {
+      entries.forEach((e) => {
+        if (!e.isIntersecting) return;
+        links.forEach((a) => a.removeAttribute('aria-current'));
+        links.get(e.target.id)?.setAttribute('aria-current', 'true');
+      });
+    },
+    { rootMargin: '-45% 0px -50% 0px' },
+  );
+  links.forEach((_, id) => {
+    const el = document.getElementById(id);
+    if (el) io.observe(el);
+  });
+</script>
+
+<style>
+  .jump {
+    position: sticky;
+    top: var(--nav-h);
+    z-index: 20;
+    background: var(--bone);
+    color: var(--carbon);
+    border-bottom: 1px solid rgb(139 144 152 / 0.45);
+  }
+  .jump-inner {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1.5rem;
+    min-height: 56px;
+  }
+  .jump-tabs {
+    display: flex;
+    gap: 0.25rem;
+    overflow-x: auto;
+    scrollbar-width: none;
+    margin-inline: calc(var(--gutter) * -1);
+    padding-inline: var(--gutter);
+  }
+  .jump-tabs a {
+    position: relative;
+    flex: none;
+    text-decoration: none;
+    font-size: 0.92rem;
+    font-weight: 600;
+    padding: 1.05rem 0.85rem;
+    color: var(--steel-on-light);
+    transition: color 0.2s;
+  }
+  .jump-tabs a:first-child {
+    padding-left: 0;
+  }
+  .jump-tabs a::after {
+    content: '';
+    position: absolute;
+    left: 0.85rem;
+    right: 0.85rem;
+    bottom: -1px;
+    height: 2px;
+    background: var(--red);
+    transform: scaleX(0);
+    transition: transform 0.3s var(--ease-out);
+  }
+  .jump-tabs a:first-child::after {
+    left: 0;
+  }
+  .jump-tabs a[aria-current],
+  .jump-tabs a:hover {
+    color: var(--carbon);
+  }
+  .jump-tabs a[aria-current]::after {
+    transform: scaleX(1);
+  }
+  .jump-ask {
+    display: none;
+    font-size: 0.9rem;
+    text-decoration: none;
+    color: var(--steel-on-light);
+  }
+  .jump-ask strong {
+    color: var(--red);
+    font-weight: 650;
+  }
+  @media (min-width: 900px) {
+    .jump-tabs {
+      margin: 0;
+      padding: 0;
+    }
+    .jump-ask {
+      display: inline;
+    }
+  }
+
+  .catalog {
+    position: relative;
+    background: var(--bone);
+  }
+  .veil {
+    display: none;
+  }
+  :global(html.motion) .veil {
+    display: block;
+    position: absolute;
+    inset: 0 0 auto 0;
+    height: 90vh;
+    background: linear-gradient(var(--carbon) 0%, var(--carbon) 35%, rgb(14 15 17 / 0) 100%);
+    z-index: 5;
+    pointer-events: none;
+  }
+  .cat + .cat {
+    border-top: 1px solid var(--line-light);
+  }
+  .cat-intro {
+    display: grid;
+    gap: 2rem;
+    align-items: center;
+  }
+  @media (min-width: 900px) {
+    .cat-intro {
+      grid-template-columns: 1.1fr 0.9fr;
+      gap: 4rem;
+    }
+  }
+  .ticks {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    display: grid;
+    gap: 0.6rem;
+  }
+  .ticks li {
+    display: flex;
+    gap: 0.7rem;
+    align-items: flex-start;
+    font-weight: 520;
+  }
+  .ticks :global(svg) {
+    width: 20px;
+    height: 20px;
+    flex: none;
+    color: var(--red);
+    margin-top: 0.15rem;
+  }
+  .cat-table {
+    margin-top: clamp(2.5rem, 5vw, 3.5rem);
+  }
+  .cat-foot {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: 0.5rem 1.5rem;
+    margin-top: 1rem;
+    font-size: 0.92rem;
+  }
+  .draft {
+    font-size: 0.82rem;
+    color: #8a5a12;
+    font-weight: 600;
+  }
+
+  .sizing-inner {
+    display: grid;
+    gap: 2rem;
+    align-items: end;
+  }
+  @media (min-width: 900px) {
+    .sizing-inner {
+      grid-template-columns: 1.3fr 1fr;
+    }
+    .sizing .btn-row {
+      justify-content: flex-end;
+    }
+  }
+</style>

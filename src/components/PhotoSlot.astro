@@ -1,0 +1,15 @@
+---
+/** Placeholder frame for Apertra on-site photography. Swap for <Image> once photos exist. */
+import LogoMark from './LogoMark.astro';
+interface Props {
+  label: string;
+  ratio?: string;
+  class?: string;
+}
+const { label, ratio = '4 / 3', class: cls } = Astro.props;
+---
+
+<div class:list={['photo-slot', cls]} style={`--ratio:${ratio}`} role="img" aria-label={`Photo placeholder: ${label}`}>
+  <LogoMark size={96} />
+  <span class="ps-label">{label}</span>
+</div>

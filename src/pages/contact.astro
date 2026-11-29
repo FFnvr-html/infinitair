@@ -1,0 +1,738 @@
+---
+import Base from '../layouts/Base.astro';
+import Icon from '../components/Icon.astro';
+import ViberButton from '../components/ViberButton.astro';
+import { contact, coverage, coverageSentence, features, forms, tel } from '../config/site';
+
+const types = [
+  { value: 'quote', label: 'New compressor', route: 'sales' },
+  { value: 'sizing', label: 'Sizing help', route: 'sales' },
+  { value: 'maintenance', label: 'Maintenance plan', route: 'service' },
+  { value: 'installation', label: 'Installation', route: 'service' },
+  { value: 'parts', label: 'Parts', route: 'sales' },
+  ...(features.freeAssessment ? [{ value: 'audit', label: 'Free assessment', route: 'service' }] : []),
+  { value: 'breakdown', label: 'Breakdown', route: 'service' },
+];
+---
+
+<Base
+  title="Contact and request a quote"
+  description="Request a quote, sizing help, a maintenance plan, installation, or parts. Compressor down? Call us directly."
+  bodyClass="page-contact"
+>
+  <!-- Breakdown strip: above everything -->
+  <section class="bd band-graphite" data-bd aria-label="Breakdown help">
+    <div class="wrap bd-inner">
+      <p class="bd-line">
+        <strong>Compressor down?</strong> Skip the form. Call{' '}
+        <a href={tel} class="tnum">{contact.phoneDisplay}</a> or <a href={`viber://chat?number=${encodeURIComponent(contact.viberE164)}`} data-viber>message us on Viber</a>.
+      </p>
+      <div class="bd-big">
+        <a href={tel} class="btn btn-primary btn-lg bd-call"><Icon name="phone" />Call {contact.phoneDisplay}</a>
+        <ViberButton class="btn btn-outline btn-lg" />
+      </div>
+    </div>
+  </section>
+
+  <section class="page-head band-carbon c-head" data-intro>
+    <div class="wrap">
+      <p class="eyebrow" data-reveal>Contact</p>
+      <h1><span class="mask-line"><span>Tell us what your plant needs.</span></span></h1>
+      <p class="lede" data-reveal>
+        Quotes, sizing, maintenance, or parts. Expect a reply within {contact.replyHours} business hours.
+      </p>
+    </div>
+  </section>
+
+  <section class="c-main band-carbon">
+    <div class="wrap c-grid">
+      <!-- Direct channels (first on mobile) -->
+      <aside class="channels" aria-label="Direct channels">
+        <h2 class="ch-title">Talk to us directly</h2>
+        <ul>
+          <li>
+            <a href={tel} class="ch-row"><Icon name="phone" /><span><small>Phone</small><span class="tnum">{contact.phoneDisplay}</span></span></a>
+          </li>
+          <li>
+            <a href={`viber://chat?number=${encodeURIComponent(contact.viberE164)}`} data-viber class="ch-row"><Icon name="chat" /><span><small>Viber</small>Message us on Viber</span></a>
+          </li>
+          <li>
+            <a href={`mailto:${contact.email}`} class="ch-row"><Icon name="mail" /><span><small>Email</small>{contact.email}</span></a>
+          </li>
+          <li>
+            <div class="ch-row"><Icon name="clock" /><span><small>Office hours</small>{contact.officeHours}</span></div>
+          </li>
+          <li>
+            <div class="ch-row"><Icon name="pin" /><span><small>Coverage</small>{coverageSentence}, and {coverage.extra}</span></div>
+          </li>
+        </ul>
+        <p class="tl" lang="fil">Pwede rin mag-Tagalog.</p>
+      </aside>
+
+      <!-- Form card on Bone -->
+      <div class="form-card on-light">
+        <form
+          data-rfq
+          autocomplete="off"
+          novalidate
+          data-sales={forms.salesEndpoint}
+          data-service={forms.serviceEndpoint}
+          data-turnstile={forms.turnstileSiteKey}
+          data-reply-hours={contact.replyHours}
+        >
+          <fieldset class="types">
+            <legend class="q">What do you need?</legend>
+            <div class="chips" role="radiogroup">
+              {
+                types.map((t, i) => (
+                  <label class:list={['chip', t.value === 'breakdown' && 'chip-bd']}>
+                    <input type="radio" name="request_type" value={t.value} data-route={t.route} checked={i === 0} />
+                    <span>{t.label}</span>
+                  </label>
+                ))
+              }
+            </div>
+          </fieldset>
+
+          <!-- Breakdown: replaces the form with the call prompt -->
+          <div class="slide" data-when="breakdown">
+            <div class="slide-inner">
+              <div class="bd-prompt">
+                <p class="bd-prompt-title">Line down? Don't wait on a form.</p>
+                <a href={tel} class="btn btn-primary btn-lg bd-prompt-call"><Icon name="phone" />Call {contact.phoneDisplay}</a>
+                <button type="button" class="link-btn" data-send-details>Or send details instead</button>
+              </div>
+            </div>
+          </div>
+
+          <div class="slide open" data-form-body>
+            <div class="slide-inner">
+              <div class="body">
+                <!-- Conditional fields -->
+                <div class="slide open" data-when="quote">
+                  <fieldset class="slide-inner grid2" data-group="quote">
+                    <legend class="sr-only">New compressor details</legend>
+                    <label class="field"><span>Model</span><input name="model" data-model placeholder="If you have one in mind" /></label>
+                    <label class="field"><span>Quantity</span><input name="quantity" type="number" min="1" inputmode="numeric" /></label>
+                    <label class="field span2"><span>Timeline</span>
+                      <select name="timeline">
+                        <option value="">Select one</option>
+                        <option>Within a month</option>
+                        <option>1 to 3 months</option>
+                        <option>Just pricing for now</option>
+                      </select>
+                    </label>
+                  </fieldset>
+                </div>
+
+                <div class="slide" data-when="sizing">
+                  <fieldset class="slide-inner grid2" data-group="sizing" disabled>
+                    <legend class="sr-only">Sizing details</legend>
+                    <label class="field span2"><span>What the air powers</span><input name="air_powers" placeholder="Tools, machines, or processes" /></label>
+                    <label class="field"><span>Shifts per day</span>
+                      <select name="shifts">
+                        <option value="">Select one</option>
+                        <option>1 shift</option>
+                        <option>2 shifts</option>
+                        <option>3 shifts / 24 hours</option>
+                      </select>
+                    </label>
+                    <label class="field"><span>Required pressure <em>(if known)</em></span><input name="required_pressure" placeholder="bar" /></label>
+                    <label class="field span2"><span>Current compressor <em>(if any)</em></span><input name="current_compressor" placeholder="Brand, model, kW" /></label>
+                  </fieldset>
+                </div>
+
+                <div class="slide" data-when="maintenance">
+                  <fieldset class="slide-inner grid2" data-group="maintenance" disabled>
+                    <legend class="sr-only">Maintenance details</legend>
+                    <label class="field"><span>Compressor brand</span><input name="brand" /></label>
+                    <label class="field"><span>Model</span><input name="model" /></label>
+                    <label class="field"><span>Approximate running hours</span><input name="running_hours" inputmode="numeric" /></label>
+                    <label class="field"><span>Last service date</span><input name="last_service" type="date" /></label>
+                  </fieldset>
+                </div>
+
+                <div class="slide" data-when="installation">
+                  <fieldset class="slide-inner grid2" data-group="installation" disabled>
+                    <legend class="sr-only">Installation details</legend>
+                    <label class="field span2"><span>Project</span>
+                      <select name="install_scope">
+                        <option value="">Select one</option>
+                        <option>New compressor room</option>
+                        <option>Upgrading an existing room</option>
+                      </select>
+                    </label>
+                    <label class="field span2"><span>Notes</span><textarea name="install_notes" rows="3"></textarea></label>
+                  </fieldset>
+                </div>
+
+                <div class="slide" data-when="parts">
+                  <fieldset class="slide-inner grid2" data-group="parts" disabled>
+                    <legend class="sr-only">Parts details</legend>
+                    <label class="field"><span>Brand and model</span><input name="brand_model" /></label>
+                    <label class="field"><span>Part needed</span><input name="part_needed" /></label>
+                  </fieldset>
+                </div>
+
+                {
+                  features.freeAssessment && (
+                    <div class="slide" data-when="audit">
+                      <fieldset class="slide-inner grid2" data-group="audit" disabled>
+                        <legend class="sr-only">Assessment details</legend>
+                        <label class="field">
+                          <span>Number of compressors</span>
+                          <input name="compressor_count" type="number" min="1" inputmode="numeric" />
+                        </label>
+                        <label class="field">
+                          <span>Main concern</span>
+                          <select name="main_concern">
+                            <option value="">Select one</option>
+                            <option>High power bills</option>
+                            <option>Pressure problems</option>
+                            <option>Frequent breakdowns</option>
+                            <option>Not sure</option>
+                          </select>
+                        </label>
+                      </fieldset>
+                    </div>
+                  )
+                }
+
+                <!-- Always shown -->
+                <div class="grid2 common">
+                  <label class="field"><span>Name <b aria-hidden="true">*</b></span><input name="name" autocomplete="name" required /><small class="err">Please enter your name.</small></label>
+                  <label class="field"><span>Company</span><input name="company" autocomplete="organization" /></label>
+                  <label class="field"><span>Mobile / Viber <b aria-hidden="true">*</b></span><input name="phone" type="tel" autocomplete="tel" inputmode="tel" placeholder="09XX XXX XXXX" required pattern="[0-9+()\-\s]{7,}" /><small class="err">Please enter a number we can call.</small></label>
+                  <label class="field"><span>Email <em>(optional)</em></span><input name="email" type="email" autocomplete="email" /><small class="err">Please check the email address.</small></label>
+                  <label class="field span2"><span>Plant location</span>
+                    <select name="location">
+                      <option value="">Select one</option>
+                      {coverage.areas.map((a) => <option>{a}</option>)}
+                      <option>Other</option>
+                    </select>
+                  </label>
+                  <label class="field span2"><span>Message <em>(optional)</em></span><textarea name="message" rows="4"></textarea></label>
+                  <label class="field span2 upload">
+                    <span>Nameplate photo <em>(optional)</em></span>
+                    <span class="upload-box"><Icon name="upload" /><span data-file-label>Add a photo of the unit's nameplate. It saves a round of "what model is it?" messages.</span></span>
+                    <input type="file" name="nameplate" accept="image/*" class="sr-only" data-file />
+                  </label>
+                </div>
+
+                <!-- Honeypot -->
+                <div class="hp" aria-hidden="true">
+                  <label>Leave this empty <input name="_gotcha" tabindex="-1" autocomplete="off" /></label>
+                </div>
+                <input type="hidden" name="_subject" data-subject />
+
+                <div class="ts" data-ts></div>
+
+                <label class="consent">
+                  <input type="checkbox" name="consent" value="yes" required />
+                  <span>I agree to Infinitair collecting my details to respond to this request, as described in our <a href="/privacy">Privacy Notice</a>.</span>
+                </label>
+                <small class="err consent-err">Please tick the box so we can contact you.</small>
+
+                <div class="submit-row">
+                  <button type="submit" class="btn btn-primary btn-lg submit" data-submit>
+                    <span class="gauge-fill" aria-hidden="true"></span>
+                    <span class="submit-label">Send request</span>
+                  </button>
+                  <p class="form-status" role="status" aria-live="polite" data-status></p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </form>
+
+        <div class="thanks" hidden data-thanks tabindex="-1">
+          <Icon name="check" class="thanks-icon" />
+          <h2>Got it, <span data-t-name>there</span>.</h2>
+          <p>
+            Our team will reach you within {contact.replyHours} business hours on <strong class="tnum" data-t-phone></strong>.
+            Need us sooner? Call <a href={tel} class="tnum">{contact.phoneDisplay}</a> or <a href={`viber://chat?number=${encodeURIComponent(contact.viberE164)}`} data-viber>message us on Viber</a>.
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+</Base>
+
+<style>
+  /* Breakdown strip */
+  .bd {
+    margin-top: var(--nav-h);
+    position: relative;
+    border-left: 4px solid var(--red);
+  }
+  .bd-inner {
+    padding-block: 0.95rem;
+  }
+  .bd-line {
+    font-size: 0.95rem;
+  }
+  .bd-line a {
+    font-weight: 650;
+    text-underline-offset: 3px;
+    text-decoration-color: var(--red);
+  }
+  .bd-big {
+    display: none;
+  }
+  :global(body.is-breakdown) .bd {
+    border-left-width: 8px;
+  }
+  :global(body.is-breakdown) .bd-inner {
+    padding-block: clamp(2rem, 5vw, 3.25rem);
+    display: grid;
+    gap: 1.5rem;
+  }
+  :global(body.is-breakdown) .bd-line {
+    font-size: var(--step-2);
+    font-weight: 600;
+    line-height: 1.3;
+    max-width: 30ch;
+  }
+  :global(body.is-breakdown) .bd-big {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.85rem;
+  }
+  .bd-call {
+    font-size: 1.25rem;
+    --h: 72px;
+  }
+  @media (max-width: 560px) {
+    .bd-big .btn {
+      width: 100%;
+    }
+  }
+
+  .c-head {
+    padding-top: clamp(3rem, 7vw, 5rem);
+    padding-bottom: clamp(2rem, 4vw, 3rem);
+  }
+  .c-head h1 {
+    max-width: 20ch;
+  }
+  .c-main {
+    padding-bottom: var(--section-y);
+  }
+  .c-grid {
+    display: grid;
+    gap: 1.5rem;
+  }
+  @media (min-width: 1000px) {
+    .c-grid {
+      grid-template-columns: 1.75fr 1fr;
+      align-items: start;
+      gap: 2rem;
+    }
+    .channels {
+      order: 2;
+      position: sticky;
+      top: calc(var(--nav-h) + 1.5rem);
+    }
+  }
+
+  /* Channels */
+  .channels {
+    background: var(--graphite);
+    border-radius: var(--radius);
+    padding: clamp(1.5rem, 3vw, 2rem);
+  }
+  .ch-title {
+    font-size: var(--step-1);
+    margin-bottom: 1rem;
+  }
+  .channels ul {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+  }
+  .channels li + li {
+    border-top: 1px solid var(--line-dark);
+  }
+  .ch-row {
+    display: flex;
+    gap: 0.9rem;
+    align-items: flex-start;
+    padding: 0.9rem 0;
+    text-decoration: none;
+    line-height: 1.4;
+  }
+  .ch-row :global(svg) {
+    width: 20px;
+    height: 20px;
+    flex: none;
+    color: var(--red-on-dark);
+    margin-top: 0.15rem;
+  }
+  .ch-row small {
+    display: block;
+    font-size: 0.72rem;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--steel);
+    margin-bottom: 0.1rem;
+  }
+  a.ch-row > span > span,
+  a.ch-row > span {
+    font-weight: 600;
+  }
+  .tl {
+    margin-top: 1rem;
+    padding-top: 1rem;
+    border-top: 1px solid var(--line-dark);
+    font-weight: 600;
+    color: var(--bone);
+  }
+
+  /* Form card */
+  .form-card {
+    background: var(--bone);
+    color: var(--carbon);
+    border-radius: var(--radius);
+    padding: clamp(1.5rem, 4vw, 2.75rem);
+  }
+  .types {
+    border: 0;
+    padding: 0;
+    margin: 0;
+  }
+  .q {
+    font-size: var(--step-1);
+    font-weight: 700;
+    font-variation-settings: 'wdth' 110;
+    margin-bottom: 1rem;
+    padding: 0;
+  }
+  .chips {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+  }
+  .chip {
+    position: relative;
+    cursor: pointer;
+  }
+  .chip input {
+    position: absolute;
+    opacity: 0;
+    inset: 0;
+    margin: 0;
+    cursor: pointer;
+  }
+  .chip span {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    min-height: 44px;
+    padding: 0 1rem;
+    border: 1px solid rgb(14 15 17 / 0.22);
+    border-radius: 999px;
+    background: var(--white);
+    font-size: 0.92rem;
+    font-weight: 580;
+    transition:
+      background-color 0.25s,
+      color 0.25s,
+      border-color 0.25s,
+      transform 0.3s var(--ease-out);
+  }
+  .chip span::before {
+    content: '';
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: rgb(14 15 17 / 0.25);
+    transform: scale(0.75);
+    transition:
+      transform 0.3s var(--ease-out),
+      background-color 0.25s;
+  }
+  .chip input:checked + span {
+    background: var(--carbon);
+    border-color: var(--carbon);
+    color: var(--bone);
+    transform: scale(1.03);
+  }
+  .chip input:checked + span::before {
+    background: var(--red);
+    transform: scale(1.15);
+  }
+  .chip input:focus-visible + span {
+    outline: 2px solid var(--red);
+    outline-offset: 2px;
+  }
+  .chip-bd span {
+    border-color: rgb(215 25 31 / 0.5);
+    color: var(--red);
+  }
+  .chip-bd input:checked + span {
+    background: var(--red);
+    border-color: var(--red);
+    color: var(--white);
+  }
+  .chip-bd input:checked + span::before {
+    background: var(--white);
+  }
+
+  /* Slide open, not pop in */
+  .slide {
+    display: grid;
+    grid-template-rows: 0fr;
+    transition: grid-template-rows 0.45s var(--ease-out);
+  }
+  .slide.open {
+    grid-template-rows: 1fr;
+  }
+  .slide > .slide-inner {
+    min-height: 0;
+    overflow: hidden;
+    opacity: 0;
+    transition: opacity 0.3s;
+  }
+  .slide.open > .slide-inner {
+    opacity: 1;
+    transition-delay: 0.1s;
+  }
+  .slide.open > fieldset.slide-inner,
+  .slide.open .slide-inner .body {
+    overflow: visible;
+  }
+  fieldset.slide-inner {
+    border: 0;
+    margin: 0;
+    padding: 0;
+    min-width: 0;
+  }
+  .body {
+    padding-top: 1.75rem;
+  }
+  .body > * + * {
+    margin-top: 1.25rem;
+  }
+  .body > .slide {
+    transition:
+      grid-template-rows 0.45s var(--ease-out),
+      margin-top 0.45s var(--ease-out);
+  }
+  .body > .slide:not(.open) {
+    margin-top: 0;
+  }
+  .body > .common {
+    margin-top: 1.5rem;
+  }
+  .grid2 {
+    display: grid;
+    gap: 1rem 1.1rem;
+  }
+  .slide.open .grid2 {
+    padding: 2px;
+  }
+  @media (min-width: 640px) {
+    .grid2 {
+      grid-template-columns: 1fr 1fr;
+    }
+    .span2 {
+      grid-column: 1 / -1;
+    }
+  }
+  .common {
+    border-top: 1px solid var(--line-light);
+    padding-top: 1.5rem;
+  }
+  .field {
+    display: grid;
+    gap: 0.4rem;
+    font-size: 0.88rem;
+    font-weight: 600;
+  }
+  .field em {
+    font-style: normal;
+    font-weight: 450;
+    color: var(--steel-on-light);
+  }
+  .field b {
+    color: var(--red);
+  }
+  .field input,
+  .field select,
+  .field textarea {
+    font: inherit;
+    font-size: 1rem;
+    font-weight: 450;
+    color: var(--carbon);
+    background: var(--white);
+    border: 1px solid rgb(14 15 17 / 0.22);
+    border-radius: var(--radius);
+    min-height: 48px;
+    padding: 0.7rem 0.85rem;
+    width: 100%;
+    transition:
+      border-color 0.2s,
+      box-shadow 0.2s;
+  }
+  .field textarea {
+    resize: vertical;
+  }
+  .field input:focus,
+  .field select:focus,
+  .field textarea:focus {
+    outline: none;
+    border-color: var(--carbon);
+    box-shadow: 0 0 0 3px rgb(215 25 31 / 0.25);
+  }
+  .err {
+    display: none;
+    color: #b0141a;
+    font-weight: 550;
+    font-size: 0.82rem;
+  }
+  .field.invalid input {
+    border-color: #b0141a;
+  }
+  .field.invalid .err,
+  .consent-err.show {
+    display: block;
+  }
+  .upload {
+    cursor: pointer;
+  }
+  .upload-box {
+    display: flex;
+    align-items: center;
+    gap: 0.85rem;
+    padding: 1rem;
+    border: 1px dashed rgb(14 15 17 / 0.3);
+    border-radius: var(--radius);
+    background: rgb(255 255 255 / 0.6);
+    font-weight: 450;
+    color: var(--steel-on-light);
+    line-height: 1.4;
+  }
+  .upload-box :global(svg) {
+    width: 22px;
+    height: 22px;
+    flex: none;
+    color: var(--carbon);
+  }
+  .upload:focus-within .upload-box {
+    border-color: var(--carbon);
+    box-shadow: 0 0 0 3px rgb(215 25 31 / 0.25);
+  }
+  .hp {
+    position: absolute;
+    left: -9999px;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+  }
+  .consent {
+    display: flex;
+    gap: 0.75rem;
+    align-items: flex-start;
+    font-size: 0.92rem;
+    line-height: 1.45;
+    cursor: pointer;
+  }
+  .consent input {
+    width: 20px;
+    height: 20px;
+    margin-top: 0.1rem;
+    accent-color: var(--red);
+    flex: none;
+  }
+  .submit-row {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 1rem;
+  }
+  .submit {
+    min-width: 220px;
+  }
+  .submit .submit-label {
+    position: relative;
+  }
+  .gauge-fill {
+    position: absolute;
+    inset: 0;
+    background: #a80f14;
+    transform: scaleX(0);
+    transform-origin: left;
+    z-index: -1;
+  }
+  .submit.is-sending .gauge-fill {
+    transform: scaleX(0.85);
+    transition: transform 2.5s cubic-bezier(0.1, 0.7, 0.2, 1);
+  }
+  .submit.is-done .gauge-fill {
+    transform: scaleX(1);
+    transition: transform 0.25s;
+  }
+  .form-status {
+    font-size: 0.9rem;
+    color: var(--steel-on-light);
+  }
+  .form-status.error {
+    color: #b0141a;
+    font-weight: 550;
+  }
+  .bd-prompt {
+    margin-top: 1.75rem;
+    padding: 1.5rem;
+    border-radius: var(--radius);
+    background: var(--carbon);
+    color: var(--bone);
+    display: grid;
+    gap: 1rem;
+    justify-items: start;
+  }
+  .bd-prompt-title {
+    font-size: var(--step-1);
+    font-weight: 700;
+  }
+  .link-btn {
+    background: none;
+    border: 0;
+    padding: 0.4rem 0;
+    color: var(--bone);
+    font: inherit;
+    font-size: 0.92rem;
+    text-decoration: underline;
+    text-underline-offset: 3px;
+    cursor: pointer;
+  }
+  .thanks {
+    display: grid;
+    gap: 1rem;
+    padding-block: 1rem;
+  }
+  .thanks:focus {
+    outline: none;
+  }
+  .thanks[hidden] {
+    display: none;
+  }
+  .thanks :global(.thanks-icon) {
+    width: 44px;
+    height: 44px;
+    padding: 10px;
+    border-radius: 50%;
+    background: var(--red);
+    color: var(--white);
+  }
+  .thanks h2 {
+    font-size: var(--step-3);
+  }
+  .thanks p {
+    font-size: var(--step-1);
+    line-height: 1.5;
+    max-width: 46ch;
+  }
+  .thanks a {
+    font-weight: 600;
+  }
+</style>

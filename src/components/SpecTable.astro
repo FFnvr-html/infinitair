@@ -1,0 +1,167 @@
+---
+/** Spec table. Desktop: table with tabular numerals. Mobile: each model becomes a stacked card. */
+import type { Category } from '../data/products';
+import { units } from '../data/products';
+interface Props {
+  category: Category;
+}
+const { category: c } = Astro.props;
+const isComp = c.columns === 'compressor';
+const head = isComp
+  ? ['Model', 'Power (kW / HP)', 'Pressure (bar)', 'Air delivery (m³/min / CFM)']
+  : ['Model', 'Power (kW)', 'Max pressure (bar)', 'Rated flow (m³/min / CFM)'];
+---
+
+<table class="spec">
+  <caption class="sr-only">{c.title} specifications</caption>
+  <thead>
+    <tr>
+      {head.map((h) => <th scope="col">{h}</th>)}
+      <th scope="col"><span class="sr-only">Action</span></th>
+    </tr>
+  </thead>
+  <tbody>
+    {
+      c.models.map((m) => (
+        <tr data-row>
+          <th scope="row" data-label={head[0]}>{m.id}</th>
+          <td data-label={head[1]} class="tnum">
+            <span class="u1">{m.kw} kW</span>
+            {isComp && <span class="u2">{units.hp(m.kw)} HP</span>}
+          </td>
+          <td data-label={head[2]} class="tnum">
+            <span class="u1">{m.pressure}</span>
+          </td>
+          <td data-label={head[3]} class="tnum">
+            <span class="u1">{m.m3min.toFixed(1)} m³/min</span>
+            <span class="u2">{units.cfm(m.m3min)} CFM</span>
+          </td>
+          <td class="act">
+            <a href={`/contact?type=quote&model=${encodeURIComponent(m.id)}`} class="btn btn-sm btn-quote">
+              Quote this model
+            </a>
+          </td>
+        </tr>
+      ))
+    }
+  </tbody>
+</table>
+
+<style>
+  .spec {
+    width: 100%;
+    border-collapse: collapse;
+    font-variant-numeric: tabular-nums;
+    background: var(--white);
+    border-radius: var(--radius);
+    overflow: hidden;
+    box-shadow: 0 0 0 1px var(--line-light);
+  }
+  thead th {
+    background: var(--graphite);
+    color: var(--bone);
+    text-align: left;
+    font-size: 0.76rem;
+    font-weight: 620;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    padding: 0.95rem 1.25rem;
+  }
+  tbody th,
+  tbody td {
+    text-align: left;
+    padding: 0.85rem 1.25rem;
+    border-top: 1px solid var(--line-light);
+    vertical-align: middle;
+  }
+  tbody tr:nth-child(odd) {
+    background: var(--bone);
+  }
+  tbody th {
+    font-weight: 700;
+    font-variation-settings: 'wdth' 110;
+  }
+  .u1,
+  .u2 {
+    display: block;
+  }
+  .u2 {
+    font-size: 0.84rem;
+    color: var(--steel-on-light);
+  }
+  .act {
+    text-align: right;
+  }
+  .btn-quote {
+    background: transparent;
+    color: var(--red);
+    border-color: rgb(215 25 31 / 0.5);
+  }
+  @media (hover: hover) {
+    .btn-quote:hover {
+      background: var(--red);
+      color: var(--white);
+      border-color: var(--red);
+    }
+  }
+  @media (max-width: 719px) {
+    .spec,
+    .spec tbody,
+    .spec tr,
+    .spec th,
+    .spec td {
+      display: block;
+    }
+    .spec {
+      background: none;
+      box-shadow: none;
+    }
+    .spec thead {
+      display: none;
+    }
+    .spec tbody {
+      display: grid;
+      gap: 0.75rem;
+    }
+    .spec tbody tr,
+    .spec tbody tr:nth-child(odd) {
+      background: var(--white);
+      border-radius: var(--radius);
+      box-shadow: 0 0 0 1px var(--line-light);
+      padding: 1rem 1.1rem;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 0.75rem 1rem;
+    }
+    .spec tbody th {
+      grid-column: 1 / -1;
+      font-size: 1.15rem;
+      border: 0;
+      padding: 0;
+    }
+    .spec tbody td {
+      border: 0;
+      padding: 0;
+    }
+    .spec tbody td[data-label]::before {
+      content: attr(data-label);
+      display: block;
+      font-size: 0.7rem;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--steel-on-light);
+      margin-bottom: 0.15rem;
+    }
+    .spec .act {
+      grid-column: 1 / -1;
+      text-align: left;
+    }
+    .spec .act .btn {
+      width: 100%;
+      background: var(--red);
+      color: var(--white);
+      border-color: var(--red);
+      --h: 46px;
+    }
+  }
+</style>

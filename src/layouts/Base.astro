@@ -1,0 +1,193 @@
+---
+import '../styles/global.css';
+import QRCode from 'qrcode';
+import Nav from '../components/Nav.astro';
+import Footer from '../components/Footer.astro';
+import Icon from '../components/Icon.astro';
+import { company, contact, viberLink } from '../config/site';
+import { MARK_BODY, MARK_NEEDLE, MARK_VIEWBOX } from '../assets/brand/mark-paths';
+
+interface Props {
+  title: string;
+  description: string;
+  /** Light body (Products, Privacy). */
+  light?: boolean;
+  /** Extra class on <body>, e.g. page-specific hooks. */
+  bodyClass?: string;
+}
+const { title, description, light = false, bodyClass = '' } = Astro.props;
+const fullTitle = title.includes('Infinitair') ? title : `${title} | ${company.name}`;
+const canonical = new URL(Astro.url.pathname.replace(/\.html$/, ''), Astro.site);
+const ogImage = new URL('/og.png', Astro.site);
+
+const qrSvg = await QRCode.toString(viberLink, {
+  type: 'svg',
+  margin: 1,
+  color: { dark: '#0E0F11', light: '#F3F3F1' },
+});
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{fullTitle}</title>
+    <meta name="description" content={description} />
+    <link rel="canonical" href={canonical} />
+    <meta name="theme-color" content="#0E0F11" />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content={company.name} />
+    <meta property="og:title" content={fullTitle} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={canonical} />
+    <meta property="og:image" content={ogImage} />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="format-detection" content="telephone=no" />
+
+    <!-- Motion flags, set before first paint so there is no flash. -->
+    <script is:inline>
+      (function () {
+        var d = document.documentElement;
+        var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+        if (reduce) return;
+        d.classList.add('motion');
+        try {
+          if (sessionStorage.getItem('ia-pt') === '1') {
+            d.classList.add('pt-in');
+            sessionStorage.removeItem('ia-pt');
+          } else if (!localStorage.getItem('ia-visited') && location.pathname === '/') {
+            d.classList.add('preload');
+          }
+          localStorage.setItem('ia-visited', '1');
+        } catch (e) {}
+        // Safety net: never leave content hidden if the motion script fails to load.
+        setTimeout(function () {
+          if (!d.classList.contains('motion-ready')) d.classList.remove('motion', 'preload', 'pt-in');
+        }, 2500);
+      })();
+    </script>
+  </head>
+  <body class:list={[light && 'theme-light', bodyClass]}>
+    <a class="skip-link" href="#main">Skip to content</a>
+
+    <div class="preloader" aria-hidden="true">
+      <div class="pl-inner">
+        <!-- The logo mark: needle starts at 0 (lower left) and sweeps to its resting pose. -->
+        <svg viewBox={MARK_VIEWBOX} class="pl-gauge">
+          <path class="pl-body" fill="#F3F3F1" fill-rule="evenodd" d={MARK_BODY}></path>
+          <path class="pl-needle" fill="#D7191F" fill-rule="evenodd" d={MARK_NEEDLE} transform="rotate(-180 512 539)"></path>
+        </svg>
+        <p class="pl-read tnum"><span class="pl-num">0.0</span> <span class="pl-unit">bar</span></p>
+      </div>
+    </div>
+
+    <Nav />
+    <main id="main">
+      <slot />
+    </main>
+    <Footer />
+
+    <div class="viber-pop" role="dialog" aria-modal="false" aria-labelledby="viber-title" hidden data-viber-pop>
+      <button class="vp-close" type="button" aria-label="Close" data-viber-close><Icon name="close" /></button>
+      <p class="eyebrow" id="viber-title">Message us on Viber</p>
+      <div class="vp-qr" set:html={qrSvg} />
+      <p class="vp-hint">Scan with your phone camera to open a chat, or add the number in Viber.</p>
+      <p class="vp-num tnum">{contact.phoneDisplay}</p>
+      <a href={viberLink} class="vp-open">Open Viber on this computer</a>
+    </div>
+
+    <div class="pt-panel" aria-hidden="true"></div>
+
+    <script>
+      import '../scripts/main';
+    </script>
+
+    <style>
+      .preloader .pl-inner {
+        display: grid;
+        justify-items: center;
+        gap: 1.5rem;
+      }
+      .pl-gauge {
+        width: min(46vw, 200px);
+        height: auto;
+        /* the needle reaches past the mark's box while it sweeps */
+        overflow: visible;
+      }
+      .pl-read {
+        font-size: 1.6rem;
+        font-weight: 700;
+        font-variation-settings: 'wdth' 115;
+        letter-spacing: 0.02em;
+      }
+      .pl-unit {
+        color: var(--steel);
+        font-weight: 500;
+      }
+      .viber-pop {
+        position: fixed;
+        z-index: 140;
+        right: clamp(1rem, 3vw, 2rem);
+        bottom: clamp(1rem, 3vw, 2rem);
+        width: 300px;
+        background: var(--graphite);
+        color: var(--bone);
+        border: 1px solid rgb(139 144 152 / 0.3);
+        border-radius: 6px;
+        padding: 1.5rem;
+        box-shadow: 0 24px 60px rgb(0 0 0 / 0.5);
+      }
+      .viber-pop[hidden] {
+        display: none;
+      }
+      .vp-qr {
+        margin: 1rem 0 0.75rem;
+        background: var(--bone);
+        border-radius: 4px;
+        padding: 0.5rem;
+      }
+      .vp-qr :global(svg) {
+        width: 100%;
+        height: auto;
+      }
+      .vp-hint {
+        font-size: 0.85rem;
+        color: var(--steel);
+        line-height: 1.45;
+      }
+      .vp-num {
+        font-size: 1.35rem;
+        font-weight: 700;
+        margin-top: 0.6rem;
+      }
+      .vp-open {
+        display: inline-block;
+        margin-top: 0.4rem;
+        font-size: 0.85rem;
+        color: var(--steel);
+      }
+      .vp-close {
+        position: absolute;
+        top: 0.6rem;
+        right: 0.6rem;
+        width: 40px;
+        height: 40px;
+        display: grid;
+        place-items: center;
+        background: none;
+        border: 0;
+        color: var(--steel);
+        cursor: pointer;
+      }
+      .vp-close :global(svg) {
+        width: 20px;
+        height: 20px;
+      }
+    </style>
+  </body>
+</html>
